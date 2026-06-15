@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="200" height="80">
+  <rect width="200" height="80" rx="10" fill="#0d1f0d"/>
+  <text x="100" y="38" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#39ff14" text-anchor="middle">NodeZero</text>
+  <text x="100" y="60" font-family="Consolas, monospace" font-size="18" font-weight="bold" fill="#39ff14" text-anchor="middle">Linux</text>
+</svg>

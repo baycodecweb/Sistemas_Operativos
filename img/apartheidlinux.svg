@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" width="200" height="80">
+  <rect width="200" height="80" rx="10" fill="#7f8c8d"/>
+  <text x="100" y="38" font-family="Segoe UI, Verdana, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Apartheid</text>
+  <text x="100" y="58" font-family="Segoe UI, Verdana, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Linux</text>
+</svg>

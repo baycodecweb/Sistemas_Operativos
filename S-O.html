@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Línea de Tiempo Horizontal: Sistemas Operativos</title>
+    <style>
+        :root {
+            --timeline-color: #f39c12;
+            --bg-color: #f4f6f7;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.2em;
+        }
+
+        /* Contenedor con scroll horizontal */
+        .timeline-wrapper {
+            overflow-x: auto;
+            padding: 40px 20px;
+            scroll-behavior: smooth;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .timeline-horizontal {
+            display: flex;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        /* La gran línea amarilla central */
+        .timeline-horizontal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background-color: var(--timeline-color);
+            transform: translateY(-50%);
+            z-index: 1;
+            border-radius: 6px;
+        }
+
+        /* Bloques individuales de cada año */
+        .timeline-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 280px;
+            position: relative;
+            z-index: 2;
+            margin: 0 15px;
+        }
+
+        /* Tarjeta de información */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            width: 85%;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Posicionamiento alternado (Arriba / Abajo) */
+        .top .card {
+            margin-bottom: 50px;
+        }
+        .bottom .card {
+            margin-top: 50px;
+        }
+
+        /* Estilos de imágenes y texto */
+        .card img {
+            display: block;
+            height: 65px;
+            max-width: 100%;
+            width: auto;
+            margin: 0 auto 12px auto;
+            object-fit: contain;
+        }
+
+        .year {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--timeline-color);
+            margin: 0 0 5px 0;
+        }
+
+        .title {
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+
+        .desc {
+            font-size: 0.85em;
+            color: #555;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        /* Personalización de la barra de desplazamiento */
+        .timeline-wrapper::-webkit-scrollbar {
+            height: 10px;
+        }
+        .timeline-wrapper::-webkit-scrollbar-thumb {
+            background: var(--timeline-color);
+            border-radius: 5px;
+        }
+        .timeline-wrapper::-webkit-scrollbar-track {
+            background: #e1e8ed;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Evolución de los Sistemas Operativos</h1>
+
+    <div class="timeline-wrapper">
+        <div class="timeline-horizontal">
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/unix.svg" alt="UNIX">
+                    <p class="year">1969</p>
+                    <div class="title">Nace UNIX</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Bell Labs crea UNIX, base de muchos sistemas operativos modernos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/msdos.svg" alt="MS-DOS">
+                    <p class="year">1981</p>
+                    <div class="title">IBM lanza MS-DOS</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> El sistema de disco que dominó el mercado de las PC.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/macos_1984.png" alt="Macintosh">
+                    <p class="year">1984</p>
+                    <div class="title">Apple Macintosh</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Apple presenta el primer Mac con interfaz gráfica masiva.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/linux_tux.svg" alt="Linux">
+                    <p class="year">1991</p>
+                    <div class="title">Nace Linux</div>
+                    <p class="desc"><span title="Finlandia">🇫🇮</span> Linus Torvalds crea el núcleo Linux, software libre y abierto.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/slackware.svg" alt="Slackware">
+                    <p class="year">1993</p>
+                    <div class="title">Nace Slackware</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Una de las primeras distribuciones Linux, aún activa hoy.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/debian.svg" alt="Debian">
+                    <p class="year">1993</p>
+                    <div class="title">Nace Debian</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Distribución comunitaria que dio origen a Ubuntu y muchas otras.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/winnt.svg" alt="Windows NT">
+                    <p class="year">1993</p>
+                    <div class="title">Nace Windows NT</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Microsoft lanza su línea profesional de 32 bits, base de los Windows modernos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/redhat.svg" alt="Red Hat">
+                    <p class="year">1994</p>
+                    <div class="title">Nace Red Hat Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Distribución comercial pionera, base de Fedora y RHEL.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/opensuse.svg" alt="SUSE">
+                    <p class="year">1994</p>
+                    <div class="title">Nace SUSE Linux</div>
+                    <p class="desc"><span title="Alemania">🇩🇪</span> Distribución alemana orientada a empresas y escritorio.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/win95.svg" alt="Windows 95">
+                    <p class="year">1995</p>
+                    <div class="title">Nace Windows 95</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> El gran salto hacia el entorno gráfico masivo y el botón Inicio.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/win98.svg" alt="Windows 98">
+                    <p class="year">1998</p>
+                    <div class="title">Nace Windows 98</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Mayor integración con Internet y soporte USB.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Logo_Mandriva.svg" alt="Mandriva Linux">
+                    <p class="year">1998</p>
+                    <div class="title">Nace Mandrake (luego Mandriva)</div>
+                    <p class="desc"><span title="Francia">🇫🇷</span> En los 2000 fue la reina de la facilidad de uso: instalar Linux fue tan sencillo como pulsar "Siguiente, Siguiente".</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/corel.svg" alt="Corel Linux">
+                    <p class="year">1999</p>
+                    <div class="title">Nace Corel Linux</div>
+                    <p class="desc"><span title="Canadá">🇨🇦</span> La empresa de CorelDRAW lanzó su propia distro basada en Debian para retar a Windows; no funcionó y vendió el proyecto.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/winme.svg" alt="Windows ME">
+                    <p class="year">2000</p>
+                    <div class="title">Nace Windows ME</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Última versión basada en MS-DOS, enfocada en el usuario doméstico.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/da/Knoppix_logo.svg" alt="Knoppix">
+                    <p class="year">2000</p>
+                    <div class="title">Nace Knoppix</div>
+                    <p class="desc"><span title="Alemania">🇩🇪</span> Pionera en popularizar el Live CD: un sistema operativo completo que arranca desde un CD sin tocar el disco duro.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/hellokittyslackware.svg" alt="Hello Kitty Slackware">
+                    <p class="year">2000</p>
+                    <div class="title">Nace Hello Kitty Slackware</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Versión de la clásica Slackware modificada con ventanas rosa pastel e iconos de la famosa gatita japonesa.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Ututo_Logo.svg" alt="Ututo">
+                    <p class="year">2000</p>
+                    <div class="title">Nace Ututo</div>
+                    <p class="desc"><span title="Argentina">🇦🇷</span> Distro argentina, primera del mundo certificada 100% libre por Richard Stallman y la FSF: no incluye ni un driver de código cerrado.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/winxp.svg" alt="Windows XP">
+                    <p class="year">2001</p>
+                    <div class="title">Nace Windows XP</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Consolidación de estabilidad, interfaz Luna y multimedia.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/macosx.svg" alt="Mac OS X">
+                    <p class="year">2001</p>
+                    <div class="title">Nace Mac OS X</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Apple rediseña su sistema sobre una base UNIX (Darwin).</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/linspire.svg" alt="Lindows / Linspire">
+                    <p class="year">2001</p>
+                    <div class="title">Nace Lindows (luego Linspire)</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Prometía ejecutar programas de Windows nativamente; Microsoft la demandó por el nombre y la obligó a cambiarse a Linspire.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/archlinux.svg" alt="Arch Linux">
+                    <p class="year">2002</p>
+                    <div class="title">Nace Arch Linux</div>
+                    <p class="desc"><span title="Canadá">🇨🇦</span> Distribución minimalista y personalizable, de actualización continua.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/gentoo.svg" alt="Gentoo">
+                    <p class="year">2002</p>
+                    <div class="title">Nace Gentoo</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Distribución para usuarios avanzados que compila el software desde el código fuente.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/rhel.svg" alt="RHEL">
+                    <p class="year">2002</p>
+                    <div class="title">Nace Red Hat Enterprise Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Versión empresarial de pago, estándar en servidores corporativos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/23/Red_Star_OS_Logo_2020.svg" alt="Red Star OS">
+                    <p class="year">2002</p>
+                    <div class="title">Nace Red Star OS</div>
+                    <p class="desc"><span title="Corea del Norte">🇰🇵</span> Sistema oficial de Corea del Norte, similar visualmente a macOS, con vigilancia integrada y un navegador para su intranet.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/tumilinux.svg" alt="Tumi Linux">
+                    <p class="year">2002</p>
+                    <div class="title">Nace Tumi Linux</div>
+                    <p class="desc"><span title="Perú">🇵🇪</span> Proyecto pionero peruano del Grupo de Usuarios de Linux de la UNI, para acercar el software libre a las universidades del país.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/fedora.svg" alt="Fedora">
+                    <p class="year">2003</p>
+                    <div class="title">Nace Fedora</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Distribución comunitaria patrocinada por Red Hat, banco de pruebas de RHEL.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Puppy_logo.svg" alt="Puppy Linux">
+                    <p class="year">2003</p>
+                    <div class="title">Nace Puppy Linux</div>
+                    <p class="desc"><span title="Australia">🇦🇺</span> Distribución ultraligera que corre completa desde la memoria RAM.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/NixOS_logo.svg" alt="NixOS">
+                    <p class="year">2003</p>
+                    <div class="title">Nace NixOS</div>
+                    <p class="desc"><span title="Países Bajos">🇳🇱</span> Sistema con configuración declarativa; permite revertir cambios al instante.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/64/Kurumin_Linux_logo.png" alt="Kurumin">
+                    <p class="year">2003</p>
+                    <div class="title">Nace Kurumin</div>
+                    <p class="desc"><span title="Brasil">🇧🇷</span> Distro brasileña basada en Knoppix, célebre por detectar hardware automáticamente y revivir computadoras antiguas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Scientific_Linux_logo_and_wordmark.svg" alt="Scientific Linux">
+                    <p class="year">2004</p>
+                    <div class="title">Nace Scientific Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Creada por el CERN y el Fermilab para sus sistemas; descontinuada al migrar a CentOS y luego a Red Hat.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/CentOS-Logo.svg" alt="CentOS Linux">
+                    <p class="year">2004</p>
+                    <div class="title">Nace CentOS Linux</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Durante 16 años fue el rey absoluto de los servidores web, hasta que Red Hat cambió su rumbo y nació Rocky Linux.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Wifislax_logo.png" alt="Wifislax">
+                    <p class="year">2004</p>
+                    <div class="title">Nace Wifislax</div>
+                    <p class="desc"><span title="España">🇪🇸</span> Distro española basada en Slackware (y luego Ubuntu) especializada en auditoría de redes inalámbricas; muy popular en el mundo hispano.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Alpine_Linux_Logo.svg" alt="Alpine Linux">
+                    <p class="year">2005</p>
+                    <div class="title">Nace Alpine Linux</div>
+                    <p class="desc"><span title="Finlandia">🇫🇮</span> Distribución minimalista, base de la mayoría de contenedores Docker.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/pentoo.svg" alt="Pentoo">
+                    <p class="year">2005</p>
+                    <div class="title">Nace Pentoo</div>
+                    <p class="desc"><span title="Suiza">🇨🇭</span> Distribución basada en Gentoo orientada al pentesting, con kernel endurecido y herramientas forenses y de auditoría.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/76/Kubuntu_logo_and_wordmark.svg" alt="Kubuntu">
+                    <p class="year">2005</p>
+                    <div class="title">Nace Kubuntu</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Versión oficial de Ubuntu con el escritorio KDE Plasma.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/linuxmint.svg" alt="Linux Mint">
+                    <p class="year">2006</p>
+                    <div class="title">Nace Linux Mint</div>
+                    <p class="desc"><span title="Francia">🇫🇷</span> Distribución basada en Ubuntu, enfocada en facilidad de uso.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/xubuntu.svg" alt="Xubuntu">
+                    <p class="year">2006</p>
+                    <div class="title">Nace Xubuntu</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Variante ligera de Ubuntu con el escritorio XFCE.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Backtrack_logo.png" alt="BackTrack">
+                    <p class="year">2006</p>
+                    <div class="title">Nace BackTrack</div>
+                    <p class="desc"><span title="Israel">🇮🇱</span> La distro de hacking ético por excelencia de los 2000; sus creadores la rehicieron desde cero y nació Kali Linux.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/eb/Tuquito.JPG" alt="Tuquito">
+                    <p class="year">2006</p>
+                    <div class="title">Nace Tuquito</div>
+                    <p class="desc"><span title="Argentina">🇦🇷</span> Proyecto binacional argentino-peruano basado en Ubuntu, una de las distros más populares de Latinoamérica, lista para usar sin configurar nada.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/winvista.svg" alt="Windows Vista">
+                    <p class="year">2007</p>
+                    <div class="title">Nace Windows Vista</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Introducción de la interfaz gráfica Aero y más seguridad.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/ac/IOS_12_logo.svg" alt="iOS">
+                    <p class="year">2007</p>
+                    <div class="title">Nace iOS</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> El sistema del iPhone, pionero en pantallas táctiles capacitivas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/antix.png" alt="antiX">
+                    <p class="year">2007</p>
+                    <div class="title">Nace antiX</div>
+                    <p class="desc"><span title="Grecia">🇬🇷</span> Basada en Debian, pensada para equipos con procesadores muy antiguos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/ubuntustudio.svg" alt="Ubuntu Studio">
+                    <p class="year">2007</p>
+                    <div class="title">Nace Ubuntu Studio</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Edición de Ubuntu con software de audio, video y diseño preinstalado.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/avlinux.png" alt="AV Linux">
+                    <p class="year">2007</p>
+                    <div class="title">Nace AV Linux</div>
+                    <p class="desc"><span title="Canadá">🇨🇦</span> Distribución optimizada para producción de audio y video con kernel de baja latencia.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/ubuntusatanic.svg" alt="Ubuntu Satanic Edition">
+                    <p class="year">2007</p>
+                    <div class="title">Nace Ubuntu Satanic Edition</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Pensada para fans del Heavy Metal: cambiaba los sonidos amigables de Ubuntu por risas malvadas y temas en rojo y negro.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Logo_Canaima_GNU-Linux.png" alt="Canaima GNU/Linux">
+                    <p class="year">2007</p>
+                    <div class="title">Nace Canaima GNU/Linux</div>
+                    <p class="desc"><span title="Venezuela">🇻🇪</span> Impulsada por el gobierno venezolano para su plan educativo y equipos del Estado; basada en Debian y pensada para hardware modesto.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/android.svg" alt="Android">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Android</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Google lanza Android, hoy el sistema móvil más usado del mundo.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Tcl_logo.png" alt="Tiny Core Linux">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Tiny Core Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Una de las distribuciones más pequeñas del mundo, pesa menos de 20 MB.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/voidlinux.svg" alt="Void Linux">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Void Linux</div>
+                    <p class="desc"><span title="España">🇪🇸</span> Distribución independiente y sin systemd, con su propio gestor de paquetes.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Zorin_OS.svg" alt="Zorin OS">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Zorin OS</div>
+                    <p class="desc"><span title="Irlanda">🇮🇪</span> Diseñada para parecerse a Windows o macOS y facilitar la transición.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Crunchbang_linux_logo.svg" alt="CrunchBang Linux">
+                    <p class="year">2008</p>
+                    <div class="title">Nace CrunchBang Linux (#!)</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Distro mítica, minimalista y ultrarrápida basada en Debian con el gestor de ventanas Openbox.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/hannahmontana.svg" alt="Hannah Montana Linux">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Hannah Montana Linux</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Distro real basada en Ubuntu, decorada con fondos de Miley Cyrus y tonos morados; nació como meme pero era funcional.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/ubuntuchristian.svg" alt="Ubuntu Christian Edition">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Ubuntu Christian Edition</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Diseñada para hogares cristianos, con software de estudio bíblico y filtros de contenido web para niños.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/SabilyLogo-128.png" alt="Sabily">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Sabily</div>
+                    <p class="desc"><span title="Francia">🇫🇷</span> Antes Ubuntu Muslim Edition: incluye avisos de horarios de oración, estudio del Corán y calendarios islámicos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Modern_Dragora_GNU%2BLinux-libre_logo.svg" alt="Dragora GNU/Linux">
+                    <p class="year">2008</p>
+                    <div class="title">Nace Dragora GNU/Linux</div>
+                    <p class="desc"><span title="Argentina">🇦🇷</span> Distro argentina certificada por la FSF por su pureza de código libre, construida desde cero con filosofía similar a Slackware.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Unofficial_fan_made_Windows_7_logo_variant.svg" alt="Windows 7">
+                    <p class="year">2009</p>
+                    <div class="title">Nace Windows 7</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Mejora el rendimiento y la usabilidad frente a Vista.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/ubuntu.svg" alt="Ubuntu">
+                    <p class="year">2009</p>
+                    <div class="title">Ubuntu 10.04</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Se lanza una de las versiones de Linux más icónicas para escritorio.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/tails.svg" alt="Tails">
+                    <p class="year">2009</p>
+                    <div class="title">Nace Tails</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Se ejecuta desde un USB y enruta su tráfico por la red Tor sin dejar rastro.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/wifiway.svg" alt="Wifiway">
+                    <p class="year">2009</p>
+                    <div class="title">Nace Wifiway</div>
+                    <p class="desc"><span title="España">🇪🇸</span> Hermana de Wifislax, dedicada exclusivamente a herramientas de auditoría WiFi; fue descontinuada años después.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Logo-nova.png" alt="Nova">
+                    <p class="year">2009</p>
+                    <div class="title">Nace Nova</div>
+                    <p class="desc"><span title="Cuba">🇨🇺</span> Desarrollada por la Universidad de las Ciencias Informáticas de Cuba para la soberanía tecnológica del Estado y sus escuelas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Lubuntu_logo.svg" alt="Lubuntu">
+                    <p class="year">2010</p>
+                    <div class="title">Nace Lubuntu</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> La versión más ligera de Ubuntu, basada en LXQt.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/Peppermint_OS_Master_Banner_1.svg" alt="Peppermint OS">
+                    <p class="year">2010</p>
+                    <div class="title">Nace Peppermint OS</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Distribución minimalista que integra aplicaciones web como nativas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/14/MeeGo_logo.svg" alt="MeeGo">
+                    <p class="year">2010</p>
+                    <div class="title">Nace MeeGo</div>
+                    <p class="desc"><span title="Finlandia">🇫🇮</span> Proyecto de Nokia e Intel para un Linux móvil revolucionario; murió cuando Nokia adoptó Windows Phone.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/biebian.svg" alt="Biebian">
+                    <p class="year">2010</p>
+                    <div class="title">Nace Biebian</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Distro basada en Debian con una temática visual dedicada por completo a los fans de Justin Bieber.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/beini.svg" alt="Beini">
+                    <p class="year">2010</p>
+                    <div class="title">Nace Beini</div>
+                    <p class="desc"><span title="China">🇨🇳</span> Live CD ultraligero centrado en minidwep-gtk, una herramienta gráfica para auditar y crackear claves WEP.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/nodezero.svg" alt="NodeZero Linux">
+                    <p class="year">2010</p>
+                    <div class="title">Nace NodeZero Linux</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Distribución basada en Ubuntu pensada para pruebas de penetración, con repositorio propio de herramientas de seguridad.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/runasur.svg" alt="Runasur">
+                    <p class="year">2010</p>
+                    <div class="title">Nace Runasur</div>
+                    <p class="desc"><span title="Perú">🇵🇪</span> Proyecto peruano de educación rural que adapta y traduce Linux a lenguas originarias como el quechua para escuelas del interior.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Mageia.svg" alt="Mageia">
+                    <p class="year">2011</p>
+                    <div class="title">Nace Mageia</div>
+                    <p class="desc"><span title="Francia">🇫🇷</span> Nacida de la comunidad de Mandriva, enfocada en un escritorio amigable.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Manjaro-logo.svg" alt="Manjaro">
+                    <p class="year">2011</p>
+                    <div class="title">Nace Manjaro</div>
+                    <p class="desc"><span title="Alemania">🇩🇪</span> Ofrece el poder de Arch Linux con un instalador gráfico fácil de usar.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/elementaryos.svg" alt="elementary OS">
+                    <p class="year">2011</p>
+                    <div class="title">Nace elementary OS</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Distribución de diseño minimalista y elegante, inspirada en macOS.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Bodhi_Linux_Logo.png" alt="Bodhi Linux">
+                    <p class="year">2011</p>
+                    <div class="title">Nace Bodhi Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Distro ultraligera basada en Ubuntu con el escritorio Moksha.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/bugtraq.svg" alt="Bugtraq">
+                    <p class="year">2011</p>
+                    <div class="title">Nace Bugtraq</div>
+                    <p class="desc"><span title="España">🇪🇸</span> Distro de seguridad muy popular en el mundo hispano, con cientos de herramientas de auditoría, forense y anonimato.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/weakerth4n.svg" alt="WEAKERTH4N">
+                    <p class="year">2011</p>
+                    <div class="title">Nace WEAKERTH4N</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Basada en Debian, enfocada en auditoría inalámbrica, ataques web y herramientas de explotación para pentesting.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Windows_8.1_logo_and_wordmark.png" alt="Windows 8">
+                    <p class="year">2012</p>
+                    <div class="title">Nace Windows 8</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Interfaz rediseñada (Metro) orientada a pantallas táctiles.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Raspberry_Pi_OS_Logo.png" alt="Raspberry Pi OS">
+                    <p class="year">2012</p>
+                    <div class="title">Nace Raspberry Pi OS</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Distribución oficial optimizada para las placas Raspberry Pi.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/BlackArch_logo.png" alt="BlackArch">
+                    <p class="year">2012</p>
+                    <div class="title">Nace BlackArch</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Expansión de Arch Linux con miles de herramientas de ciberseguridad.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Qubes_OS_Logo.svg" alt="Qubes OS">
+                    <p class="year">2012</p>
+                    <div class="title">Nace Qubes OS</div>
+                    <p class="desc"><span title="Polonia">🇵🇱</span> Aísla cada aplicación en su propia máquina virtual por seguridad.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Whonix_Logo.png" alt="Whonix">
+                    <p class="year">2012</p>
+                    <div class="title">Nace Whonix</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Diseñada para ejecutarse en máquinas virtuales y garantizar el anonimato.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Antergos_logo.png" alt="Antergos">
+                    <p class="year">2012</p>
+                    <div class="title">Nace Antergos</div>
+                    <p class="desc"><span title="España">🇪🇸</span> Durante años fue la forma favorita de tener Arch Linux de manera visual y elegante, hasta que cerró y nació EndeavourOS.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/suicidelinux.svg" alt="Suicide Linux">
+                    <p class="year">2012</p>
+                    <div class="title">Nace Suicide Linux</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Más que una distro, un juego extremo: un solo error de tipeo en la terminal ejecuta el borrado total del disco.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Kali_Linux_2.0_wordmark.svg" alt="Kali Linux">
+                    <p class="year">2013</p>
+                    <div class="title">Nace Kali Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> La distribución de referencia para auditorías de seguridad y pentesting.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/parrotos.svg" alt="Parrot OS">
+                    <p class="year">2013</p>
+                    <div class="title">Nace Parrot OS</div>
+                    <p class="desc"><span title="Italia">🇮🇹</span> Alternativa a Kali, ligera y enfocada en la privacidad diaria.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/SteamOS_logo.svg" alt="SteamOS">
+                    <p class="year">2013</p>
+                    <div class="title">Nace SteamOS</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Sistema de Valve basado en Linux, orientado a videojuegos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1c/ISO_Unoficcial_HolyC_Logo.svg" alt="TempleOS">
+                    <p class="year">2013</p>
+                    <div class="title">Nace TempleOS</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Sistema de culto creado por Terry A. Davis con su propio kernel y lenguaje; gráficos de 16 colores y temática bíblica.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Huayra_GNU-Linux_logo.png" alt="Huayra Linux">
+                    <p class="year">2013</p>
+                    <div class="title">Nace Huayra Linux</div>
+                    <p class="desc"><span title="Argentina">🇦🇷</span> Distribución oficial del sistema educativo público argentino, basada en Debian, con software educativo, de diseño y programación.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/49/OpenSUSE_Tumbleweed_green_logo.svg" alt="openSUSE Tumbleweed">
+                    <p class="year">2014</p>
+                    <div class="title">Nace openSUSE Tumbleweed</div>
+                    <p class="desc"><span title="Alemania">🇩🇪</span> Versión de actualización continua (rolling release) de openSUSE.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Deepin_logo.svg" alt="Deepin">
+                    <p class="year">2014</p>
+                    <div class="title">Nace Deepin</div>
+                    <p class="desc"><span title="China">🇨🇳</span> Distribución china con uno de los entornos de escritorio más vistosos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/MX_Linux_logo.svg" alt="MX Linux">
+                    <p class="year">2014</p>
+                    <div class="title">Nace MX Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Combina la base ligera de Debian con herramientas propias muy útiles.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="img/endlessos.svg" alt="Endless OS">
+                    <p class="year">2014</p>
+                    <div class="title">Nace Endless OS</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Pensada para zonas con poca conectividad, incluye contenido educativo offline.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/apartheidlinux.svg" alt="Apartheid Linux">
+                    <p class="year">2014</p>
+                    <div class="title">Nace Apartheid Linux</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Distribución oscura y polémica creada por grupos extremistas, con herramientas de anonimato; desapareció rápidamente.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Windows_logo_-_2012.svg" alt="Windows 10">
+                    <p class="year">2015</p>
+                    <div class="title">Nace Windows 10</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Unifica la experiencia entre PC, tablets y consolas.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/Solus.svg" alt="Solus">
+                    <p class="year">2015</p>
+                    <div class="title">Nace Solus</div>
+                    <p class="desc"><span title="Reino Unido">🇬🇧</span> Distribución independiente con su propio escritorio, llamado Budgie.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/OpenSUSE_Leap_green_logo.svg" alt="openSUSE Leap">
+                    <p class="year">2015</p>
+                    <div class="title">Nace openSUSE Leap</div>
+                    <p class="desc"><span title="Alemania">🇩🇪</span> Versión de soporte a largo plazo de SUSE, para uso empresarial.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Rainbow_KDE_Neon_logo.svg" alt="KDE neon">
+                    <p class="year">2016</p>
+                    <div class="title">Nace KDE neon</div>
+                    <p class="desc"><span title="Alemania">🇩🇪</span> Basada en Ubuntu, escaparate oficial de las últimas novedades de KDE.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Devuan-logo.svg" alt="Devuan">
+                    <p class="year">2017</p>
+                    <div class="title">Nace Devuan</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Bifurcación de Debian para quienes prefieren no usar systemd.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Pop%21_OS_Icon.svg" alt="Pop!_OS">
+                    <p class="year">2017</p>
+                    <div class="title">Nace Pop!_OS</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Creada por System76, ideal para gaming con soporte Nvidia de fábrica.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Arcolinux.svg" alt="ArcoLinux">
+                    <p class="year">2018</p>
+                    <div class="title">Nace ArcoLinux</div>
+                    <p class="desc"><span title="Bélgica">🇧🇪</span> Distribución educativa que enseña a usar Arch Linux desde cero.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Fedora_Silverblue_logo_%282018%29.svg" alt="Fedora Silverblue">
+                    <p class="year">2018</p>
+                    <div class="title">Nace Fedora Silverblue</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Variante inmutable de Fedora orientada a contenedores.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/EndeavourOS_Logo.svg" alt="EndeavourOS">
+                    <p class="year">2019</p>
+                    <div class="title">Nace EndeavourOS</div>
+                    <p class="desc"><span title="Proyecto internacional / sin país de origen definido">🌐</span> Sucesora de Antergos, una Arch casi pura con instalador amigable.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/CentOS_Linux_color_logo_%282020%29.svg" alt="CentOS Stream">
+                    <p class="year">2019</p>
+                    <div class="title">Nace CentOS Stream</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Plataforma de desarrollo intermedio donde se prueban los cambios antes de RHEL.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Garuda-purple.svg" alt="Garuda Linux">
+                    <p class="year">2020</p>
+                    <div class="title">Nace Garuda Linux</div>
+                    <p class="desc"><span title="India">🇮🇳</span> Basada en Arch, optimizada para gaming con estética llena de color.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/win11.svg" alt="Windows 11">
+                    <p class="year">2021</p>
+                    <div class="title">Nace Windows 11</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Nueva interfaz centrada y Microsoft Store renovada.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Rocky_Linux_logo.svg" alt="Rocky Linux">
+                    <p class="year">2021</p>
+                    <div class="title">Nace Rocky Linux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Clon gratuito y comunitario de RHEL, sucesor de CentOS en servidores.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Logo_of_AlmaLinux.svg" alt="AlmaLinux">
+                    <p class="year">2021</p>
+                    <div class="title">Nace AlmaLinux</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Alternativa gratuita y de código abierto a RHEL para servidores.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node top">
+                <div class="card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/ChromeOS_Flex_Logo.webp" alt="ChromeOS Flex">
+                    <p class="year">2022</p>
+                    <div class="title">Nace ChromeOS Flex</div>
+                    <p class="desc"><span title="Estados Unidos">🇺🇸</span> Convierte PCs viejas en Chromebooks basados en la nube.</p>
+                </div>
+            </div>
+
+            <div class="timeline-node bottom">
+                <div class="card">
+                    <img src="img/pearos.svg" alt="pearOS NiceC0re">
+                    <p class="year">2024</p>
+                    <div class="title">Nace pearOS NiceC0re</div>
+                    <p class="desc"><span title="Rumania">🇷🇴</span> Resurrección independiente de pearOS, ahora basada en Arch Linux con KDE Plasma, recreando la experiencia de macOS.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
